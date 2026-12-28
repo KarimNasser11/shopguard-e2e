@@ -1,0 +1,98 @@
+name: Continuous testing
+
+# Runs on every pull request into main and on every push to main.
+# Five checks: API smoke, Playwright UI regression, the Playwright report as an artifact, a Pages deploy from
+# main, and one quality-gate job that is the single required check for branch protection.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The shop under test. Set as a repository variable so the same workflow can be pointed at another address;
+  # if it is unset the hosted practice shop is used.
+  BASE_URL: ${{ vars.BASE_URL || 'https://shop.practice.amit-learning.com' }}
+  SHOP_CUSTOMER_EMAIL: ${{ vars.SHOP_CUSTOMER_EMAIL }}
+  SHOP_CUSTOMER_PASSWORD: ${{ secrets.SHOP_CUSTOMER_PASSWORD }}
+  SHOP_SECOND_EMAIL: ${{ vars.SHOP_SECOND_EMAIL }}
+  SHOP_SECOND_PASSWORD: ${{ secrets.SHOP_SECOND_PASSWORD }}
+
+jobs:
+  api:
+    name: API smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the shop API
+        run: node tests/api-smoke.mjs
+
+  ui:
+    name: Playwright UI regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+      - name: Run the regression and smoke projects
+        run: npx playwright test
+      - name: Upload the Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
+      - name: Upload the report for Pages
+        if: always() && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: playwright-report/
+
+  quality-gate:
+    name: quality-gate
+    runs-on: ubuntu-latest
+    needs: [api, ui]
+    if: always()
+    steps:
+      - name: Fail unless every check passed
+        run: |
+          echo "api:   ${{ needs.api.result }}"
+          echo "ui:    ${{ needs.ui.result }}"
+          if [ "${{ needs.api.result }}" != "success" ] || [ "${{ needs.ui.result }}" != "success" ]; then
+            echo "quality gate failed: a required check did not pass"
+            exit 1
+          fi
+          echo "quality gate passed"
+
+  pages:
+    name: Publish the Playwright report
+    runs-on: ubuntu-latest
+    needs: [ui]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,14 @@
+Cleanup proof: a cart test is failed on purpose, then the next cart test needs an empty cart to pass.
+
+$ DEFECT=wrong-cart-total TEST_ENV=practice npx playwright test --grep ES-09
+  ✓  1 [setup] › tests/auth.setup.ts:8:1 › authenticate as the customer (1.7s)
+  ✓  2 [setup] › tests/auth.setup.ts:17:1 › authenticate as the second customer (1.6s)
+  ✘  3 [regression] › tests/cart.spec.ts:12:3 › Cart › ES-09 the cart lists the line, its total and the subtotal @regression (3.2s)
+  1 failed
+  2 passed (7.9s)
+
+$ TEST_ENV=practice npx playwright test --grep ES-08   (passes only if teardown emptied the cart)
+  ✓  1 [setup] › tests/auth.setup.ts:8:1 › authenticate as the customer (1.6s)
+  ✓  2 [setup] › tests/auth.setup.ts:17:1 › authenticate as the second customer (1.6s)
+  ✓  3 [smoke] › tests/cart.spec.ts:5:3 › Cart › ES-08 adding a product updates the cart badge @smoke (2.3s)
+  3 passed (6.8s)

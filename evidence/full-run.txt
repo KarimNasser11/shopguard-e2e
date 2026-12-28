@@ -1,0 +1,31 @@
+$ TEST_ENV=practice npx playwright test
+
+Running 25 tests using 1 worker
+
+  ✓   1 [setup] › tests/auth.setup.ts:8:1 › authenticate as the customer (1.6s)
+  ✓   2 [setup] › tests/auth.setup.ts:17:1 › authenticate as the second customer (1.6s)
+  ✓   3 [regression] › tests/account.spec.ts:13:3 › Account › ES-17 my orders opens the orders table with at least one row @regression (1.6s)
+  ✓   4 [regression] › tests/cart.spec.ts:12:3 › Cart › ES-09 the cart lists the line, its total and the subtotal @regression (2.3s)
+  ✓   5 [regression] › tests/cart.spec.ts:23:3 › Cart › ES-10 raising the quantity updates the line total and the subtotal @regression (2.5s)
+  ✓   6 [regression] › tests/cart.spec.ts:33:3 › Cart › ES-11 removing the line empties the cart and resets the badge @regression (2.7s)
+  ✓   7 [regression] › tests/cart.spec.ts:42:3 › Cart › ES-12 an unknown coupon code is not applied @regression (2.4s)
+  ✓   8 [regression] › tests/login.spec.ts:19:3 › Login › ES-14 a guest opening the account page is sent to the login page @regression (1.3s)
+  ✓   9 [regression] › tests/login.spec.ts:27:3 › Login › ES-15 a valid login lands on the account page of that customer @regression (1.7s)
+  ✓  10 [regression] › tests/mocks.spec.ts:9:3 › Mocked network states › ES-21 an empty product list shows the empty state @regression (1.1s)
+  ✓  11 [regression] › tests/mocks.spec.ts:21:3 › Mocked network states › ES-22 a failing product request shows the error status and no cards @regression (1.1s)
+  ✓  12 [regression] › tests/product.spec.ts:4:3 › Product details › ES-05 the card shows the product price @regression (1.2s)
+  ✓  13 [regression] › tests/product.spec.ts:20:3 › Product details › ES-07 a product without stock says it is out of stock @regression (1.2s)
+  ✓  14 [regression] › tests/roles.spec.ts:19:3 › Roles: the two customers › ES-19 a customer opening the admin area directly is denied @regression (990ms)
+  ✓  15 [regression] › tests/roles.spec.ts:28:3 › Roles: the two customers › ES-20 no customer sees an admin link in the navigation @regression (971ms)
+  ✓  16 [regression] › tests/roles.spec.ts:41:3 › Roles: second customer session › ES-19b the second customer is denied the admin area too @regression (966ms)
+  ✓  17 [regression] › tests/search.spec.ts:14:3 › Search › ES-02 a search with no matches shows the empty state @regression (1.2s)
+  ✓  18 [regression] › tests/search.spec.ts:22:3 › Search › ES-03 search ignores upper case @regression (1.2s)
+  ✓  19 [smoke] › tests/account.spec.ts:5:3 › Account › ES-16 the account page greets the signed-in customer @smoke (1.0s)
+  ✓  20 [smoke] › tests/cart.spec.ts:5:3 › Cart › ES-08 adding a product updates the cart badge @smoke (2.3s)
+  ✓  21 [smoke] › tests/login.spec.ts:9:3 › Login › ES-13 a wrong password shows the error and stays on the login page @smoke (1.4s)
+  ✓  22 [smoke] › tests/product.spec.ts:10:3 › Product details › ES-06 opening a product from its card shows the product page @smoke (2.2s)
+  ✓  23 [smoke] › tests/roles.spec.ts:5:3 › Roles: the two customers › ES-18 the second customer sees their own account, never the first one's @smoke (2.0s)
+  ✓  24 [smoke] › tests/search.spec.ts:5:3 › Search › ES-01 a search by name returns exactly the matching card @smoke (1.6s)
+  ✓  25 [smoke] › tests/search.spec.ts:30:3 › Search › ES-04 the products page lists at least four products @smoke (1.2s)
+
+  25 passed (41.4s)

@@ -5,7 +5,7 @@ test.describe('Search', () => {
   test('ES-01 a search by name returns exactly the matching card @smoke', async ({ productsPage }) => {
     await productsPage.searchFromBox('mouse');
 
-    const card = productsPage.card('Wireless Mouse');
+    const card = { root: productsPage.cards, title: productsPage.cards.getByRole('heading') };
     await expect(card.root).toHaveCount(1);
     await expect(card.title).toHaveText('Wireless Mouse');
     await expect(card.price).toHaveText('250.00 EGP');

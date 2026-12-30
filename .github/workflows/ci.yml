@@ -55,7 +55,7 @@ jobs:
       - name: Install the browser
         run: npx playwright install --with-deps chromium
       - name: Run the regression and smoke projects
-        run: npx playwright test
+        run: DEFECT=wrong-price npx playwright test
       - name: Upload the Playwright report
         if: always()
         uses: actions/upload-artifact@v4

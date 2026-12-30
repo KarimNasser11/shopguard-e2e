@@ -58,3 +58,7 @@ accounts printed in the shop's own README are rejected by this build (`POST /log
 
 `qa.buyer01@example.com` (primary customer) and `tester01@example.com` (second customer) - the synthetic
 practice accounts from the course material. No real customer data is used anywhere.
+
+## Pipeline
+
+The workflow runs on every pull request and on `main`.

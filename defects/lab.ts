@@ -23,11 +23,14 @@ export function activeDefect(): DefectName | undefined {
 export async function injectDefect(page: Page, defect: DefectName): Promise<void> {
   switch (defect) {
     case 'wrong-price':
-      // page.route: rewrite the search response so the price shown is wrong.
-      await page.route('**/search*', async (route) => {
+      // page.route: intercept the product data the page reads, not the page and its script.
+      // A '**/search*' glob also matched /js/search.js, so the module was served as HTML and the
+      // client-side render never ran; the price element was then missing instead of wrong.
+      await page.route('**/api/products*', async (route) => {
         const response = await route.fetch();
-        const body = (await response.text()).replace('250.00 EGP', '260.00 EGP');
-        await route.fulfill({ status: response.status(), contentType: 'text/html', body });
+        const items = await response.json();
+        for (const item of items) if (item.name === 'Wireless Mouse') item.price = 260;
+        await route.fulfill({ response, json: items });
       });
       break;
 

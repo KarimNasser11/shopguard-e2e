@@ -5,9 +5,9 @@
 `ShopGuard E2E Regression Suite` - my Course 3, Topic 8 project. Playwright + TypeScript, page objects,
 component objects, fixtures, a data factory, mocked API states, an automatic defect lab and two roles.
 
-- Repository: <REPOSITORY URL>
+- Repository: https://github.com/KarimNasser11/shopguard-e2e
 - Workflow file: `.github/workflows/ci.yml`
-- Playwright report (GitHub Pages, published from main): <PAGES URL>
+- Playwright report (GitHub Pages, published from main): https://karimnasser11.github.io/shopguard-e2e/
 
 ## What the pipeline does
 
